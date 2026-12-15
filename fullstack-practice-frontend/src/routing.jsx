@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router"
+import { Route, Routes, Navigate } from "react-router"
 import Home from "./pages/Home/Home"
 import Auth from "./pages/Auth/Auth"
 import { BuyerDashboard, SellerDashboard } from "./pages/Dashboard/Dashboard"
@@ -8,13 +8,20 @@ export default function Pages() {
 
     // temporary hardcoded account type
 
+    const {user} = useUser();
+
     return (
         <Routes>
             <Route index element={<Home />} /> 
             <Route path="/Auth" element={<Auth />} />
-            <Route path="/Dashboard" element={<GetDashboard />} />
+            <Route path="/Dashboard" element={protectedRoute(<GetDashboard />)} />
         </Routes>
     )
+}
+
+function protectedRoute(page) {
+    const {user} = useUser();
+    return user ? page : <Navigate to="/Auth" />
 }
 
 function GetDashboard() { 

@@ -10,6 +10,7 @@ import { useUser } from "../../contexts/UserContext";
 export default function Header() {
 
     let {user, logout} = useUser();
+    let {dashboard} = useUser();
 
     return (
         <header className="main-header">
@@ -19,6 +20,10 @@ export default function Header() {
                 <NavLink to="/shop" className="nav-link">Shop</NavLink>
             {
                user ? <button onClick={logout} >Logout</button> : <NavLink to="/auth" className="nav-link">Log In</NavLink>
+            }
+
+            {
+                user ? <NavLink to="/dashboard" className="nav-link">Dashboard</NavLink> : null
             }
 
                 <ThemeToggle />
