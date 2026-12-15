@@ -17,7 +17,7 @@ export default function Pages() {
     )
 }
 
-function GetDashboard() {
+function GetDashboard() { 
     let {user} = useUser();
 
     return user.account_type == "buyer" ? <BuyerDashboard /> : <SellerDashboard />
