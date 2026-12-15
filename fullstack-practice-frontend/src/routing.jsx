@@ -10,7 +10,7 @@ export default function Pages() {
 
     return (
         <Routes>
-            <Route index element={<Home />} />
+            <Route index element={<Home />} /> 
             <Route path="/Auth" element={<Auth />} />
             <Route path="/Dashboard" element={<GetDashboard />} />
         </Routes>
