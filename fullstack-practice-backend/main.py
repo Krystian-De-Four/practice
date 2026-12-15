@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from routes.auth_routes import auth_router
+from routes.product_routes import product_router
 
 # this is the entire application
 app = FastAPI()
@@ -19,6 +20,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router, prefix="/auth", tags=["Auth"])
+app.include_router(product_router, prefix="/products", tags=["Product"])
 
 
 # this is a testing endpoint for

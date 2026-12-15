@@ -8,6 +8,7 @@ db = client["fullstack-practice"]
 
 # we are getting specific collections we have, so other files can import and use them
 users = db["users"]
+products = db["products"]
 
 # OPTIONAL, ONLY IF YOU TRULLY CAN'T HAVE DUPLICATE VALUES
 users.create_index("email", unique=True)

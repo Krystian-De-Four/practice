@@ -1,0 +1,9 @@
+.dash-section {
+    padding: 32px;
+
+    >.dash-header {
+        display: flex;
+        gap: 32px;
+        align-items: center;
+    }
+}

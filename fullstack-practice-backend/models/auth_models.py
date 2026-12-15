@@ -14,3 +14,4 @@ class LoginForm(BaseModel):
 class AuthResponse(BaseModel):
     email: str
     account_type: str
+    user_id: str

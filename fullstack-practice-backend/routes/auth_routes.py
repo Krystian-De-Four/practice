@@ -22,7 +22,7 @@ def test_auth_router():
 def register_user(form: RegisterForm):
 
     try:
-        users.insert_one(
+        inserted = users.insert_one(
             {
                 "email": form.email,
                 "password": hash_password(form.password),
@@ -32,7 +32,7 @@ def register_user(form: RegisterForm):
     except DuplicateKeyError:
         raise HTTPException(status_code=409, detail="Account already exists")
 
-    return AuthResponse(email=form.email, account_type=form.account_type)
+    return AuthResponse(email=form.email, account_type=form.account_type, user_id=str(inserted.inserted_id))
 
 
 @auth_router.post("/login")
@@ -47,5 +47,5 @@ def login(form: LoginForm):
         raise HTTPException(status_code=404, detail="invalid credentials")
 
     return AuthResponse(
-        email=found_user["email"], account_type=found_user["account_type"]
+        email=found_user["email"], account_type=found_user["account_type"], user_id=str(found_user["_id"])
     )
