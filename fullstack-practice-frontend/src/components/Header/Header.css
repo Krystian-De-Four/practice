@@ -1,0 +1,27 @@
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 64px;
+    border-bottom: 1px solid var(--text-col);
+
+}
+
+.header-nav {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+
+    >.nav-link {
+        color: var(--text-col);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    >.nav-link.active,
+    .nav-link:hover {
+        color: var(--primary-col);
+        text-decoration: underline;
+        text-decoration-thickness: 4px;
+    }
+}

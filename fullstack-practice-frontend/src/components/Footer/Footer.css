@@ -1,0 +1,9 @@
+.main-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    background-color: var(--text-col);
+    color: var(--bg-col);
+    opacity: 0.4;
+}

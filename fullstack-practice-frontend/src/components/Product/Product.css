@@ -1,0 +1,29 @@
+.product-card {
+    border: 2px solid var(--text-col);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    >.product-top {
+        display: flex;
+        justify-content: space-between;
+        padding: 4px;
+
+        >.price {
+            font-weight: 600;
+        }
+    }
+
+    >img {
+        width: 100%;
+    }
+
+    >a {
+        color: var(--bg-col);
+        background-color: var(--primary-col);
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 8px 8px 0px 0px;
+        padding: 8px 32px;
+    }
+}

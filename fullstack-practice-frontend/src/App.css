@@ -1,0 +1,28 @@
+.app-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    color: var(--text-col);
+    background-color: var(--bg-col);
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.light-theme {
+    --bg-col: #e6e6ee;
+    --text-col: rgb(43, 43, 43);
+    --primary-col: rgb(238, 52, 52);
+    --secondary-col: rgb(241, 172, 68);
+}
+
+.dark-theme {
+    --bg-col: rgb(43, 43, 43);
+    --text-col: #e6e6ee;
+    --primary-col: rgb(245, 90, 90);
+    --secondary-col: rgb(248, 190, 103);
+}
